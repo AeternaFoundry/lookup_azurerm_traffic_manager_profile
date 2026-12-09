@@ -7,6 +7,8 @@ Required:
 Optional:
     - tags
     - traffic_view_enabled
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -14,6 +16,9 @@ EOT
     resource_group_name  = string
     tags                 = optional(map(string))
     traffic_view_enabled = optional(bool)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
